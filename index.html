@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Payment Portal Pratama Screening — informasi pembayaran dan akses ke platform utama.">
+  <title>Payment Portal — Pratama Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Pratama Screening beranda">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29V11h10.5a7 7 0 0 1 0 14H16"/><path d="M23 25h8M27 21v8"/></svg></span>
+      <span><b>PRATAMA</b><small>SCREENING</small></span>
+    </a>
+    <span class="secure-pill"><i></i> PAYMENT PORTAL</span>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PAYMENT PORTAL <span class="eyebrow-line"></span></div>
+      <h1>Selangkah lebih dekat<br>ke <span>Pratama Screening.</span></h1>
+      <p>Silakan lengkapi informasi pembayaran sebelum melanjutkan ke website utama Pratama Screening.</p>
+      <div class="price-banner"><span>BIAYA AKSES</span><strong>Rp30.000</strong><small>Bayar sesuai metode yang Anda pilih.</small></div>
+    </section>
+
+    <div class="portal-grid">
+      <section class="panel methods-panel" aria-labelledby="methods-title">
+        <div class="section-heading"><div><span class="step-label">LANGKAH 01</span><h2 id="methods-title">Pilih metode pembayaran</h2></div><span class="heading-icon">↘</span></div>
+        <p class="subtext">Pilih rekening atau e-wallet yang ingin Anda gunakan.</p>
+        <div class="method-list" id="method-list" role="radiogroup" aria-label="Metode pembayaran"></div>
+        <div class="payment-detail" id="payment-detail" aria-live="polite">
+          <div class="detail-top"><div><span class="detail-caption">METODE DIPILIH</span><strong id="detail-name">DANA</strong></div><span class="availability" id="availability"><i></i> Menunggu konfigurasi</span></div>
+          <div class="qr-area" id="qr-area"><div class="qr-placeholder"><span class="qr-corners">▦</span><b>QRIS belum tersedia</b><small>Administrator dapat menambahkan gambar QRIS resmi di config.js</small></div></div>
+          <div class="qr-note"><span class="info-dot">i</span><span>QRIS terlampir menampilkan merchant <b>PRATM STORE</b>. Pastikan nama merchant dan nominal sesuai sebelum membayar.</span></div>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="sender-title">
+        <div class="section-heading"><div><span class="step-label">LANGKAH 02</span><h2 id="sender-title">Informasi pengirim</h2></div><span class="heading-icon">↘</span></div>
+        <p class="subtext">Data ini hanya digunakan untuk ditampilkan pada ringkasan di halaman ini.</p>
+        <form id="sender-form" novalidate>
+          <label for="email">Email <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+          <label for="sender-name">Nama pengirim <span>*</span></label>
+          <input id="sender-name" name="senderName" type="text" autocomplete="name" placeholder="Nama lengkap" required>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary confirm-button" type="submit">KONFIRMASI DATA <span>→</span></button>
+        </form>
+        <div class="privacy-note"><span class="lock-icon">⌑</span><span>Email dan nama tidak dikirim atau disimpan oleh halaman ini.</span></div>
+        <div class="payment-result" id="payment-result" hidden>
+          <div class="result-divider"><span></span> DETAIL PEMBAYARAN <span></span></div>
+          <div class="result-title"><span class="result-check">✓</span><div><b>Informasi pembayaran</b><small>Silakan cocokkan data penerima sebelum transaksi.</small></div></div>
+          <div class="recipient-card">
+            <div class="recipient-row"><span>Metode</span><b id="result-method">—</b></div>
+            <div class="recipient-row"><span>Nomor tujuan</span><div class="number-value"><b id="result-account">—</b><button type="button" class="copy-button" id="copy-button" aria-label="Salin nomor tujuan">SALIN</button></div></div>
+            <div class="recipient-row"><span>Atas nama</span><b id="result-holder">—</b></div>
+          </div>
+          <div class="sender-summary"><span>PENGIRIM</span><b id="result-sender">—</b><small id="result-email">—</small></div>
+          <p class="notice"><span>!</span><span>Pastikan pembayaran Rp30.000 sudah dilakukan. Portal ini tidak dapat memeriksa atau memverifikasi transaksi.</span></p>
+          <button type="button" class="button button-primary paid-button" id="paid-button">SAYA SUDAH MEMBAYAR — TAMPILKAN KODE <span>↓</span></button>
+          <div id="access-step" hidden>
+            <p class="verification-note">Kode ditampilkan berdasarkan konfirmasi Anda; ini bukan verifikasi pembayaran.</p>
+            <div class="access-code">
+              <div><span class="step-label">KODE AKSES</span><b id="access-code">cd0b9566a55d4ab89687a431a50a91a9</b></div>
+              <button type="button" class="copy-button" id="copy-code">SALIN KODE</button>
+            </div>
+            <a class="button button-continue" id="continue-link" href="https://anantadeva-ship-it.github.io/pratamascreeningv2/" target="_blank" rel="noopener noreferrer">LANJUTKAN KE PRATAMA SCREENING <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer><div class="footer-brand">PRATAMA SCREENING <span>© 2026</span></div><div class="footer-note">Pastikan informasi pembayaran sesuai dengan data rekening resmi sebelum melakukan transaksi.</div><div class="footer-secure"><i></i> Secure Payment Portal</div></footer>
+  </main>
+</body>
+</html>
