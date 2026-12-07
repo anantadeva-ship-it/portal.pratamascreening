@@ -92,6 +92,10 @@
   document.getElementById("paid-button").addEventListener("click", event => {
     document.getElementById("access-step").hidden = false;
     event.currentTarget.hidden = true;
+    document.getElementById("toast-code").textContent = document.getElementById("access-code").textContent.trim();
+    const toast = document.getElementById("code-toast");
+    toast.hidden = false;
+    window.setTimeout(() => { toast.hidden = true; }, 7000);
     document.getElementById("access-step").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
